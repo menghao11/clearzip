@@ -171,6 +171,7 @@ impl eframe::App for ClearZip {
             self.add_dropped(dropped);
         }
         egui::CentralPanel::default().show(ctx, |ui| {
+          egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             ui.add_space(14.0);
             ui.horizontal(|ui| {
                 ui.label(RichText::new("ClearZip").size(30.0).strong().color(Color32::from_rgb(25, 77, 83)));
@@ -204,7 +205,7 @@ impl eframe::App for ClearZip {
                             ui.label(RichText::new(if self.mode == Mode::Compress { t("Drop files or folders here", "将文件或文件夹拖到这里") } else { t("Drop an archive here", "将压缩包拖到这里") }).size(19.0).strong());
                             ui.label(RichText::new("ZIP · TAR.GZ").weak());
                             ui.add_space(10.0);
-                            ui.horizontal_centered(|ui| {
+                            ui.horizontal(|ui| {
                                 if ui.button(if self.mode == Mode::Compress { t("Add files", "添加文件") } else { t("Choose archive", "选择压缩包") }).clicked() {
                                     let dialog = rfd::FileDialog::new();
                                     if self.mode == Mode::Compress {
@@ -220,7 +221,7 @@ impl eframe::App for ClearZip {
                                 }
                             });
                         });
-                        ui.add_space(8.0);
+                        ui.add_space(14.0);
                         if !self.inputs.is_empty() {
                             ui.separator();
                             let mut remove = None;
@@ -301,6 +302,7 @@ impl eframe::App for ClearZip {
                     Err(error) => { ui.label(RichText::new(error).color(Color32::from_rgb(170, 39, 39))); }
                 }
             }
+          });
         });
     }
 }
@@ -319,7 +321,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([620.0, 560.0])
-            .with_min_inner_size([520.0, 480.0]),
+            .with_min_inner_size([560.0, 560.0]),
         ..Default::default()
     };
     eframe::run_native("ClearZip", options, Box::new(|cc| {
