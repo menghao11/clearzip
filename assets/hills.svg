@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="skyHills" viewBox="0 0 800 24" preserveAspectRatio="none">
+              <path d="M0 24V14c45-10 95-10 140 0s100 10 150-2 105-8 160 2 100 8 150-1 110-11 200 1v10H0Z" fill="#9BC59D" fill-opacity="0.65"/>
+              <path d="M0 24v-6c60-8 120-6 180 2s110 4 170-4 120-6 190 2 130 6 260-2v8H0Z" fill="#7AAE82" fill-opacity="0.72"/>
+            </svg>
