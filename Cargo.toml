@@ -1,0 +1,16 @@
+[package]
+name = "clearzip"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A simple, native desktop archive utility"
+repository = "https://github.com/menghao11/clearzip"
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = "0.15"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+flate2 = "1"
+tar = "0.4"
+walkdir = "2"
